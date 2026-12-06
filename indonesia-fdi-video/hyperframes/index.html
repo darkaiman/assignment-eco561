@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:#070E1B; }
+#root { position:relative; width:1920px; height:1080px; font-family:Inter, sans-serif; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="635.0" data-width="1920" data-height="1080" data-fps="30">
+<div id="bgfill" style="position:absolute;inset:0;background:#070E1B"></div>
+<div id="open" data-composition-id="open" data-composition-src="compositions/open.html" data-start="0" data-duration="16.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="card1" data-composition-id="card1" data-composition-src="compositions/card1.html" data-start="16.0" data-duration="2.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="sec1" data-composition-id="sec1" data-composition-src="compositions/sec1.html" data-start="18.4" data-duration="149.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="card2" data-composition-id="card2" data-composition-src="compositions/card2.html" data-start="168.0" data-duration="2.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="sec2" data-composition-id="sec2" data-composition-src="compositions/sec2.html" data-start="170.4" data-duration="144.2667" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="card3" data-composition-id="card3" data-composition-src="compositions/card3.html" data-start="314.6667" data-duration="2.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="sec3" data-composition-id="sec3" data-composition-src="compositions/sec3.html" data-start="317.0667" data-duration="140.3333" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="card4" data-composition-id="card4" data-composition-src="compositions/card4.html" data-start="457.4" data-duration="2.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="sec4" data-composition-id="sec4" data-composition-src="compositions/sec4.html" data-start="459.8" data-duration="149.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="609.0" data-duration="26.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
