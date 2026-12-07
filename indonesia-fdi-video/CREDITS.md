@@ -9,6 +9,13 @@
 
 All figures, dates and company names on screen are taken from what the speakers say in the presentation.
 
+## Insert segment: "THE NICKEL RUSH" (between Section 02 and Section 03)
+
+- B-roll footage: supplied by the presenters (cinematic nickel/EV clips, re-cut from 9:16 to 16:9).
+- Narrator and the three interview voices (Mining geologist, Battery engineer, Energy economist) are **dramatised AI voices** made with Kokoro TTS (Apache 2.0). They are not real people; the segment says so on its end slate.
+- "TERRA FILES" is a made-up channel name for this segment, not a real broadcaster.
+- Facts: 40%+ of reserves, ~50 million tons, 54% of 2023 output, 2020 ore-export ban, smelters 2 → 43 and the Karawang battery cell plant come from the presentation script. Kupfernickel ("devil's copper"), Cronstedt isolating nickel in 1751, laterite ore in Sulawesi and nickel in Li-ion cathodes are standard reference facts.
+
 ## Photographs
 
 Real photographs under Creative Commons or public-domain terms. No AI-generated imagery.

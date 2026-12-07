@@ -3,7 +3,7 @@
 This folder holds the edit of the 4-speaker presentation video, styled as an economic documentary and news piece.
 
 - Output: 1920×1080, 16:9, 30 fps, H.264 MP4 with AAC audio
-- Runtime: 10:35. The speech alone runs 9:44 and is kept in full.
+- Runtime: 11:55. The speech alone runs 9:44 and is kept in full, plus an 80-second documentary insert.
 
 ## Structure of the film
 
@@ -12,9 +12,10 @@ This folder holds the edit of the 4-speaker presentation video, styled as an eco
 | 0:00 | Cold-open hook: nickel → Indonesia → 54% map → port → title | none (music and SFX) |
 | 0:16 | Section card 01 · NICKEL, then the speaker | Aiman Shafiq, Prime Minister |
 | 2:48 | Section card 02 · POLICY, then the speaker | Faris, Deputy Prime Minister |
-| 5:14 | Section card 03 · POWER, then the speaker | Ainin Sofiya, Minister |
-| 7:37 | Section card 04 · FUTURE, then the speaker | Nur Iskandar, Government Whip |
-| 10:09 | Montage, takeaway, title card "INDONESIA & FOREIGN DIRECT INVESTMENT", credits, fade out | none |
+| 5:14 | Insert: "THE NICKEL RUSH", an 80 s nature-documentary short (discovery of nickel → Indonesia's reserves → 2020 ban → batteries), with narrator, dramatised interviews, maps and stats | narrator (AI voice) |
+| 6:34 | Section card 03 · POWER, then the speaker | Ainin Sofiya, Minister |
+| 8:57 | Section card 04 · FUTURE, then the speaker | Nur Iskandar, Government Whip |
+| 11:29 | Montage, takeaway, title card "INDONESIA & FOREIGN DIRECT INVESTMENT", credits, fade out | none |
 
 **Speakers**
 - The original speech and voices are kept uncut, in the original order.
@@ -53,6 +54,8 @@ Every figure on screen comes from the spoken script.
   - `gen.py`: writes the compositions
   - `render.sh`: chunked render
   - `mix.py`: audio mix
+
+  - `insert_nickel/`: the 80 s "THE NICKEL RUSH" insert: `broll.py` (re-cut footage to 16:9), `nk_gen.py` (composition), `nk_mix.py` (voices, music, SFX), `splice.sh` (puts it between Section 02 and 03), `srt_v2.py` (subtitles)
 
   Paths inside the scripts point to the working folder used during the edit.
 - `transcript/`
