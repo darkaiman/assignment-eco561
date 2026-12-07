@@ -9,7 +9,7 @@
 
 All figures, dates and company names on screen are taken from what the speakers say in the presentation.
 
-## Insert segment: "THE NICKEL RUSH" (between Section 02 and Section 03)
+## Separate short: "THE NICKEL RUSH" (video/The_Nickel_Rush_80s_1080p.mp4)
 
 - B-roll footage: supplied by the presenters (cinematic nickel/EV clips, re-cut from 9:16 to 16:9).
 - Narrator and the three interview voices (Mining geologist, Battery engineer, Energy economist) are **dramatised AI voices** made with Kokoro TTS (Apache 2.0). They are not real people; the segment says so on its end slate.
