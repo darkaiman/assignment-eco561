@@ -88,8 +88,9 @@ Copy the tools and adapt them; don't rebuild from scratch.
 ## Hard-won lessons
 
 - **Phone footage is often HLG HDR.** HyperFrames then auto-promotes to HDR, draws the video as a separate layer (which ignores the clip-paths and the caption mask) and renders about 10× slower. Always tone-map to SDR BT.709 first:
-  `zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,fps=30`
+  `zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,eq=contrast=0.86:saturation=0.78,fps=30`
   Then render with `--sdr`.
+- **Keep skin natural.** The speakers want their faces to look like they do on the phone: no pink, bright or "beautified" skin. Mobius tone-mapping made faces pink and over-bright. Use hable plus `eq=contrast=0.86:saturation=0.78`, then compare face crops against a phone screenshot from the user before rendering.
 - Never tween a `.clip` element itself; tween a child. Ids must be unique across compositions.
 - Wikimedia rate-limits hard (HTTP 429). Use `Special:FilePath?width=1920` with backoff, and fall back to Openverse.
 - Long ffmpeg graphs with `apad` + `atrim` can hang. Pad with `apad` and cap the duration with `-t` on the output instead.
