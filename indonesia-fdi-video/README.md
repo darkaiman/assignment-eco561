@@ -6,6 +6,7 @@ This folder holds the edit of the 4-speaker presentation video, styled as an eco
 - Runtime: 10:35. The speech alone runs 9:44 and is kept in full.
 - Separate file: `video/The_Nickel_Rush_80s_1080p.mp4`, an 80-second nature-documentary short about nickel, to be placed between Section 02 and 03 by hand.
 - Separate file: `video/Nickel_Nation_80s_1080p.mp4`, an 80-second Discovery-style short cut from four supplied clips (President Prabowo, Minister Bahlil, a TikTok explainer, Halmahera green ore) with English subtitles. Tools in `tools/nickel_nation/`.
+- Separate file: `video/Teaser_Kartun_35s_1080p.mp4`, a 35-second cartoon teaser (flat animated motion graphics, AI voice-over) to promote the presentation. Tools in `tools/cartoon_teaser/`.
 
 ## Structure of the film
 
