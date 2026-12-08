@@ -7,7 +7,7 @@ This folder holds the edit of the 4-speaker presentation video, styled as an eco
 - Separate file: `video/The_Nickel_Rush_80s_1080p.mp4`, an 80-second nature-documentary short about nickel, to be placed between Section 02 and 03 by hand.
 - Separate file: `video/Nickel_Nation_80s_1080p.mp4`, an 80-second Discovery-style short cut from four supplied clips (President Prabowo, Minister Bahlil, a TikTok explainer, Halmahera green ore) with English subtitles. Tools in `tools/nickel_nation/`.
 - Separate file: `video/Teaser_Kartun_35s_1080p.mp4`, a 35-second cartoon teaser (flat animated motion graphics, AI voice-over) to promote the presentation. Tools in `tools/cartoon_teaser/`.
-- Separate file: `video/Aura_Sneak_Peek_50s_1080x1920.mp4`, a 50-second vertical sneak-peek teaser. It uses the speakers' own footage and voices (their best lines), a dark cinematic grade, name cards and a "watch the full presentation" end card. Tools in `tools/aura_teaser/`.
+- Separate file: `video/Aura_Sneak_Peek_33s_1080x1920.mp4`, a fast 33-second vertical sneak-peek teaser. It uses the speakers' own footage and voices (their best lines), a dark cinematic grade, name cards and a "watch the full presentation" end card. Tools in `tools/aura_teaser/`.
 
 ## Structure of the film
 

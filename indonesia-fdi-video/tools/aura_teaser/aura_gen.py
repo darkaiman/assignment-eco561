@@ -23,13 +23,12 @@ SPK = {1: ("AIMAN SHAFIQ", "THE PRIME MINISTER"), 2: ("FARIS", "THE DEPUTY PRIME
 HL = {"rock.", "rich", "decision,", "game.", "nickel,", "here.", "myself.", "imagination.", "green.", "coal",
       "now.", "not.", "case,", "nickel"}
 # ("clip", spk, a, b, aura_word) | ("card", spk) | ("title",)
-SEQ = [("clip", 1, 0.00, 6.25, None), ("title",),
-       ("card", 1), ("clip", 1, 133.58, 137.22, None), ("clip", 1, 137.26, 141.25, "game."),
-       ("card", 2), ("clip", 2, 170.86, 173.45, None), ("clip", 2, 272.00, 275.92, "myself."),
-       ("card", 3), ("clip", 3, 306.45, 308.70, None), ("clip", 3, 422.40, 425.35, "green."),
-       ("card", 4), ("clip", 4, 528.15, 534.05, None), ("clip", 4, 563.40, 569.20, "not."),
-       ("clip", 4, 579.27, 581.30, None)]
-CARD_D, TITLE_D, END_D = 1.0, 1.5, 5.0
+SEQ = [("clip", 1, 1.78, 6.22, None), ("title",),
+       ("card", 1), ("clip", 1, 139.05, 141.22, "game."),
+       ("card", 2), ("clip", 2, 170.86, 173.42, None), ("clip", 2, 272.00, 275.90, "myself."),
+       ("card", 3), ("clip", 3, 306.45, 308.66, None), ("clip", 3, 422.40, 425.33, "green."),
+       ("card", 4), ("clip", 4, 528.15, 534.03, "now."), ("clip", 4, 579.27, 581.28, None)]
+CARD_D, TITLE_D, END_D = 0.6, 1.0, 3.6
 
 hp, js = [], []
 def a(s): js.append(s)
@@ -53,7 +52,7 @@ def words_in(a_, b_):
             out.append([t, w["s"], w["e"]])
     return out
 
-def chunks(ws, n=4):
+def chunks(ws, n=3):
     out, cur = [], []
     for w in ws:
         cur.append(w)
@@ -72,7 +71,7 @@ for item in SEQ:
     if item[0] == "clip":
         _, spk, sa, sb, aura = item
         d = q(sb - sa); fx, fy = face(sa, sb)
-        s0 = [1.10, 1.24][ci % 2]; ci += 1
+        s0 = [1.10, 1.26][ci % 2]; ci += 1
         wrap, mv, pn = nid("vw"), nid("mv"), nid("pn")
         ox, oy = fx * W, fy * H
         hp.append(f'<div id="{wrap}" style="position:absolute;inset:0;overflow:hidden">'
@@ -80,7 +79,7 @@ for item in SEQ:
                   f'<div id="{mv}" class="grade" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;transform-origin:{ox:.0f}px {oy:.0f}px">'
                   f'<video id="{nid("v")}" class="clip" data-start="{t0}" data-duration="{d}" data-media-start="{sa}" data-track-index="1" muted playsinline '
                   f'src="assets/video/speakers.mp4" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;object-fit:fill"></video></div></div></div>')
-        a(f'tl.fromTo("#{mv}",{{scale:{s0}}},{{scale:{s0 + 0.07:.2f},duration:{d},ease:"none"}},{t0:.3f});')
+        a(f'tl.fromTo("#{mv}",{{scale:{s0}}},{{scale:{s0 + 0.10:.2f},duration:{d},ease:"none"}},{t0:.3f});')
         ws = words_in(sa, sb)
         # captions
         chs = chunks(ws)
@@ -114,9 +113,9 @@ for item in SEQ:
         hp.append(f'<div id="{c}" class="clip card" data-start="{t0}" data-duration="{d}" data-track-index="2">'
                   f'<div class="cnum" id="{c}n">0{spk}</div>'
                   f'<div class="cin"><div class="crole" id="{c}r">{E(role)}</div><div class="cname" id="{c}m">{E(name)}</div><div class="cline" id="{c}l"></div></div></div>')
-        a(f'tl.fromTo("#{c}m",{{scale:1.35,opacity:0}},{{scale:1,opacity:1,duration:0.32,ease:"power4.out"}},{t0:.3f});')
-        a(f'tl.fromTo("#{c}r",{{opacity:0,y:-20}},{{opacity:1,y:0,duration:0.3}},{t0 + 0.18:.3f});')
-        a(f'tl.fromTo("#{c}l",{{scaleX:0}},{{scaleX:1,duration:0.5,ease:"power3.out"}},{t0 + 0.1:.3f});')
+        a(f'tl.fromTo("#{c}m",{{scale:1.35,opacity:0}},{{scale:1,opacity:1,duration:0.22,ease:"power4.out"}},{t0:.3f});')
+        a(f'tl.fromTo("#{c}r",{{opacity:0,y:-20}},{{opacity:1,y:0,duration:0.2}},{t0 + 0.1:.3f});')
+        a(f'tl.fromTo("#{c}l",{{scaleX:0}},{{scaleX:1,duration:0.35,ease:"power3.out"}},{t0 + 0.05:.3f});')
         a(f'tl.fromTo("#{c}n",{{opacity:0,scale:1.2}},{{opacity:.10,scale:1,duration:{d},ease:"power1.out"}},{t0:.3f});')
         timing.append(dict(kind="card", t0=t0, d=d, spk=spk)); cuts.append(("card", t0)); T += d
     elif item[0] == "title":
@@ -125,9 +124,9 @@ for item in SEQ:
                   f'<div class="cin"><div class="tl1" id="{c}a">ONE ROCK.</div><div class="tl1 gold" id="{c}b">FOUR VOICES.</div>'
                   f'<div class="crole" id="{c}c" style="margin-top:34px">INDONESIA &amp; FOREIGN DIRECT INVESTMENT</div></div></div>')
         a(f'tl.fromTo("#{c}a",{{opacity:0,scale:1.4}},{{opacity:1,scale:1,duration:0.25,ease:"power4.out"}},{t0:.3f});')
-        a(f'tl.fromTo("#{c}b",{{opacity:0,scale:1.4}},{{opacity:1,scale:1,duration:0.25,ease:"power4.out"}},{t0 + 0.55:.3f});')
-        a(f'tl.fromTo("#{c}c",{{opacity:0}},{{opacity:1,duration:0.3}},{t0 + 0.8:.3f});')
-        timing.append(dict(kind="title", t0=t0, d=d)); cuts.append(("title", t0)); cuts.append(("title2", t0 + 0.55)); T += d
+        a(f'tl.fromTo("#{c}b",{{opacity:0,scale:1.4}},{{opacity:1,scale:1,duration:0.25,ease:"power4.out"}},{t0 + 0.4:.3f});')
+        a(f'tl.fromTo("#{c}c",{{opacity:0}},{{opacity:1,duration:0.25}},{t0 + 0.55:.3f});')
+        timing.append(dict(kind="title", t0=t0, d=d)); cuts.append(("title", t0)); cuts.append(("title2", t0 + 0.4)); T += d
 END_T = q(T); TOTAL = q(END_T + END_D)
 
 # overlays: vignette + top/bottom shade, sneak-peek tag, flash, grain-free letter accents
@@ -155,10 +154,10 @@ hp.append(f'<div id="endw" class="clip" data-start="{END_T}" data-duration="{END
           f'<div id="e4" class="watch">▶&nbsp; WATCH THE FULL PRESENTATION</div>'
           f'<div id="e5" style="font-weight:600;font-size:32px;margin-top:44px;color:{MUTED};letter-spacing:.04em">Aiman Shafiq · Faris · Ainin Sofiya · Nur Iskandar</div>'
           f'</div></div>')
-for i_, dt in (("e0", 0.1), ("e1", 0.45), ("e2", 0.75), ("e3", 0.95), ("e5", 1.4)):
-    a(f'tl.fromTo("#{i_}",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.55,ease:"power3.out"}},{END_T + dt:.3f});')
-a(f'tl.fromTo("#e4",{{opacity:0,scale:.8}},{{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"}},{END_T + 1.15:.3f});')
-a(f'tl.to("#e4",{{scale:1.06,duration:0.45,repeat:5,yoyo:true,ease:"sine.inOut"}},{END_T + 1.6:.3f});')
+for i_, dt in (("e0", 0.05), ("e1", 0.25), ("e2", 0.45), ("e3", 0.6), ("e5", 0.95)):
+    a(f'tl.fromTo("#{i_}",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.4,ease:"power3.out"}},{END_T + dt:.3f});')
+a(f'tl.fromTo("#e4",{{opacity:0,scale:.8}},{{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"}},{END_T + 0.75:.3f});')
+a(f'tl.to("#e4",{{scale:1.06,duration:0.45,repeat:3,yoyo:true,ease:"sine.inOut"}},{END_T + 1.15:.3f});')
 a(f'tl.fromTo("#e1",{{scale:1.12}},{{scale:1,duration:{END_D},ease:"power1.out"}},{END_T:.3f});')
 a(f'tl.fromTo("#eglow",{{opacity:.3}},{{opacity:1,duration:{END_D},ease:"sine.inOut"}},{END_T:.3f});')
 
